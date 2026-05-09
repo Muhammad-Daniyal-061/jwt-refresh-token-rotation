@@ -13,16 +13,16 @@ interface AuthenticatedRequest extends Request {
 
 export  const authMiddleware = (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
 
-// const authHeader  = req.headers.authorization
+const authHeader  = req.headers.authorization
 
-// if(!authHeader?.startsWith("Bearer")){
-//     return res.status(401).json({message:"Unauthorized"})
-// }
+if(!authHeader?.startsWith("Bearer")){
+    return res.status(401).json({message:"Unauthorized"})
+}
 
-// const token = authHeader?.split(' ')[1]
+const token = authHeader?.split(' ')[1]
 
-const token = req.cookies.refreshToken
-console.log(req.cookies.refreshToken);
+// const token = req.cookies.refreshToken
+// console.log(req.cookies.refreshToken);
 
 
 jwt.verify(token!,process.env.JWT_SECRET!,(err: jwt.VerifyErrors | null, decoded: jwt.JwtPayload | string | undefined)=>{
