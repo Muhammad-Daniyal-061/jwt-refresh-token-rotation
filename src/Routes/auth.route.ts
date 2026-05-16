@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { registerUser, loginUser } from "../controllers/auth.controller.js";
+import { registerUser, loginUser ,refreshTokenController,LogoutCntroller} from "../controllers/auth.controller.js";
 const router = Router();
 
 
@@ -14,14 +14,14 @@ router.post(
    loginUser
 );
 
-// router.post(
-//     '/refresh',
-//     authController.refreshToken
-// );
+router.post(
+    '/refresh',
+   refreshTokenController
+);
 
-// router.post(
-//     '/logout',
-//     authController.logout
-// );
+router.post(
+    '/logout',
+    LogoutCntroller
+);
 
 export default router;
